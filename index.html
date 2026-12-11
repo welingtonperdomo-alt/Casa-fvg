@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16324f"><meta name="description" content="Casa FVG: ricerca immobiliare in Friuli-Venezia Giulia">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Casa FVG</title>
+<style>
+:root{--navy:#16324f;--blue:#2769a6;--bg:#f4f7fa;--ink:#172536;--muted:#667789;--line:#dce4ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#16324f,#245d8c);color:white;padding:22px max(18px,calc((100% - 1050px)/2)) 26px}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800;opacity:.85}.hero{font-size:27px;font-weight:800;margin:8px 0 4px}.sub{opacity:.85}
+main{max-width:1050px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:650;cursor:pointer;background:var(--blue);color:white}
+.tab{background:white;color:var(--muted);border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--navy);color:white}
+.panel,.listing{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #18344d08}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#eaf1f7;color:var(--navy)}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.listing{margin:0;padding:0;overflow:hidden}.photo{height:130px;background:linear-gradient(135deg,#d9e7f2,#a9c5d9);display:grid;place-items:center;color:#365875;font-size:36px}
+.content{padding:13px}.price{font-size:21px;font-weight:850;color:var(--navy)}.meta{font-size:13px;color:var(--muted);margin:5px 0 9px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.tag{background:#edf3f8;color:#315675;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}.card-actions button{font-size:12px;padding:8px 10px}.favorite{background:#fff0f1;color:#ad3344}.empty{padding:30px;text-align:center;color:var(--muted)}
+small.note{display:block;color:var(--muted);line-height:1.45;margin-top:9px}
+footer{max-width:1050px;margin:auto;padding:18px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.hero{font-size:24px}}
+</style></head>
+<body>
+<header><div class="brand">CASA FVG</div><div class="hero">Trova casa in Friuli-Venezia Giulia.</div><div class="sub">Un unico spazio per organizzare la tua ricerca immobiliare.</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="search">Cerca</button><button class="tab" data-tab="favorites">Preferiti</button><button class="tab" data-tab="add">Aggiungi immobile</button><button class="tab" data-tab="sources">Portali</button>
+</nav>
+<section id="search" class="view">
+<div class="panel">
+<div class="filters">
+<div><label for="province">Provincia</label><select id="province"><option value="">Tutte</option><option>Udine</option><option>Pordenone</option><option>Gorizia</option><option>Trieste</option></select></div>
+<div><label for="type">Tipologia</label><select id="type"><option value="">Tutte</option><option>Appartamento</option><option>Casa indipendente</option><option>Villa</option><option>Rustico / rudere</option><option>Terreno</option><option>Commerciale</option></select></div>
+<div><label for="maxPrice">Prezzo massimo (€)</label><input id="maxPrice" type="number" min="0" placeholder="Es. 150000"></div>
+<div><label for="minArea">Metri quadri minimi</label><input id="minArea" type="number" min="0" placeholder="Es. 70"></div>
+<div><label for="condition">Condizione</label><select id="condition"><option value="">Tutte</option><option>Abitabile</option><option>Da ristrutturare</option><option>Da ristrutturare completamente</option><option>Rudere</option></select></div>
+<div><label for="sale">Vendita</label><select id="sale"><option value="">Tutte</option><option>Vendita privata/agenzia</option><option>Asta</option></select></div>
+<div><label for="keyword">Comune o parola chiave</label><input id="keyword" placeholder="Es. Udine, giardino..."></div>
+<div><label for="sort">Ordina per</label><select id="sort"><option value="price">Prezzo crescente</option><option value="priceDesc">Prezzo decrescente</option><option value="area">Superficie maggiore</option><option value="new">Più recenti</option></select></div>
+</div>
+<div class="actions"><button id="apply">Cerca immobili</button><button class="secondary" id="reset">Azzera filtri</button></div>
+<small class="note">Gli annunci inseriti manualmente o importati da te vengono salvati su questo dispositivo. I dati dimostrativi sono chiaramente contrassegnati e non sono offerte reali.</small>
+</div>
+<div class="results-head"><strong id="count">Immobili</strong><span class="meta">Risultati locali</span></div>
+<div id="results" class="cards"></div>
+</section>
+<section id="favorites" class="view" hidden><div class="results-head"><strong>I tuoi preferiti</strong></div><div id="favResults" class="cards"></div></section>
+<section id="add" class="view" hidden>
+<div class="panel"><h2>Aggiungi un immobile</h2><p class="meta">Inserisci un annuncio che hai trovato. Conserva il link alla fonte originale.</p>
+<div class="filters">
+<div><label>Titolo</label><input id="aTitle" placeholder="Casa con giardino"></div><div><label>Prezzo (€)</label><input id="aPrice" type="number" placeholder="45000"></div>
+<div><label>Comune</label><input id="aTown" placeholder="Cividale del Friuli"></div><div><label>Provincia</label><select id="aProvince"><option>Udine</option><option>Pordenone</option><option>Gorizia</option><option>Trieste</option></select></div>
+<div><label>Tipologia</label><select id="aType"><option>Appartamento</option><option>Casa indipendente</option><option>Villa</option><option>Rustico / rudere</option><option>Terreno</option><option>Commerciale</option></select></div><div><label>Superficie (m²)</label><input id="aArea" type="number" placeholder="100"></div>
+<div><label>Condizione</label><select id="aCondition"><option>Abitabile</option><option>Da ristrutturare</option><option>Da ristrutturare completamente</option><option>Rudere</option></select></div><div><label>Tipo vendita</label><select id="aSale"><option>Vendita privata/agenzia</option><option>Asta</option></select></div>
+<div style="grid-column:1/-1"><label>Link annuncio originale</label><input id="aUrl" type="url" placeholder="https://..."></div>
+</div><div class="actions"><button id="saveListing">Salva immobile</button></div><small class="note">Inserisci solo dati che puoi usare legittimamente. Il salvataggio avviene nel browser del tuo iPhone.</small></div>
+</section>
+<section id="sources" class="view" hidden><div class="panel"><h2>Portali immobiliari</h2><p class="meta">Apri i portali per cercare annunci. CASA FVG non scarica automaticamente i loro annunci: per un catalogo aggiornato servono accordi, feed o API autorizzate.</p>
+<div class="actions">
+<a class="btn" href="https://www.immobiliare.it/" target="_blank" rel="noopener">Immobiliare.it ↗</a>
+<a class="btn" href="https://www.idealista.it/" target="_blank" rel="noopener">idealista ↗</a>
+<a class="btn" href="https://www.casa.it/" target="_blank" rel="noopener">Casa.it ↗</a>
+<a class="btn" href="https://www.tecnocasa.it/" target="_blank" rel="noopener">Tecnocasa ↗</a>
+<a class="btn" href="https://www.asteannunci.it/" target="_blank" rel="noopener">Aste ↗</a>
+</div></div></section>
+</main><footer>CASA FVG · Prima versione personale. Gli annunci dimostrativi non rappresentano disponibilità reali. Verifica sempre prezzo, stato e condizioni sul sito della fonte.</footer>
+<script>
+const demo=[
+{id:"d1",title:"Appartamento da ristrutturare",price:39000,town:"Udine",province:"Udine",type:"Appartamento",area:72,condition:"Da ristrutturare",sale:"Vendita privata/agenzia",url:"https://www.immobiliare.it/",demo:true,created:1},
+{id:"d2",title:"Rustico da recuperare",price:22000,town:"Tarcento",province:"Udine",type:"Rustico / rudere",area:115,condition:"Da ristrutturare completamente",sale:"Vendita privata/agenzia",url:"https://www.idealista.it/",demo:true,created:2},
+{id:"d3",title:"Casa indipendente con giardino",price:89000,town:"Pordenone",province:"Pordenone",type:"Casa indipendente",area:145,condition:"Abitabile",sale:"Vendita privata/agenzia",url:"https://www.casa.it/",demo:true,created:3},
+{id:"d4",title:"Immobile all'asta",price:54000,town:"Gorizia",province:"Gorizia",type:"Appartamento",area:88,condition:"Da ristrutturare",sale:"Asta",url:"https://www.asteannunci.it/",demo:true},
+{id:"d5",title:"Appartamento vicino al centro",price:129000,town:"Trieste",province:"Trieste",type:"Appartamento",area:80,condition:"Abitabile",sale:"Vendita privata/agenzia",url:"https://www.immobiliare.it/",demo:true}
+];
+const load=(k,fb)=>{try{return JSON.parse(localStorage.getItem(k))??fb}catch{return fb}};
+let listings=load("casafvg_listings",[]), favorites=load("casafvg_favs",[]);
+const all=()=>[...demo,...listings];
+const money=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+function card(x){let fav=favorites.includes(x.id);return `<article class="listing"><div class="photo">⌂</div><div class="content"><div class="price">${money(x.price)}</div><strong>${esc(x.title)}</strong><div class="meta">${esc(x.town)} (${esc(x.province)}) · ${x.area||"—"} m²</div><div class="tags"><span class="tag">${esc(x.type)}</span><span class="tag">${esc(x.condition)}</span><span class="tag">${esc(x.sale)}</span>${x.demo?'<span class="tag">ESEMPIO</span>':''}</div><div class="card-actions"><button class="secondary" onclick="toggleFav('${x.id}')">${fav?"♥ Salvato":"♡ Preferito"}</button><button onclick="window.open('${safeUrl(x.url)}','_blank','noopener')">Annuncio originale ↗</button><button class="secondary" onclick="window.open('https://www.openstreetmap.org/search?query='+encodeURIComponent('${esc(x.town+' '+x.province+' Italia')}'),'_blank')">Mappa ↗</button></div></div></article>`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(u){try{let x=new URL(u);return ["http:","https:"].includes(x.protocol)?x.href:"#"}catch{return "#"}}
+function filtered(){let p=province.value,t=type.value,mp=Number(maxPrice.value)||Infinity,ma=Number(minArea.value)||0,c=condition.value,s=sale.value,k=keyword.value.toLowerCase(),sort=sortEl.value;
+let a=all().filter(x=>(!p||x.province===p)&&(!t||x.type===t)&&x.price<=mp&&x.area>=ma&&(!c||x.condition===c)&&(!s||x.sale===s)&&(!k||(x.town+" "+x.title).toLowerCase().includes(k)));
+a.sort((x,y)=>sort==="priceDesc"?y.price-x.price:sort==="area"?y.area-x.area:sort==="new"?y.created-x.created:x.price-y.price);return a}
+const province=document.getElementById("province"),type=document.getElementById("type"),maxPrice=document.getElementById("maxPrice"),minArea=document.getElementById("minArea"),condition=document.getElementById("condition"),sale=document.getElementById("sale"),keyword=document.getElementById("keyword"),sortEl=document.getElementById("sort");
+function render(){let a=filtered();count.textContent=`${a.length} immobili trovati`;results.innerHTML=a.length?a.map(card).join(""):'<div class="panel empty">Nessun immobile corrisponde ai filtri. Prova a modificarli.</div>';renderFav()}
+function renderFav(){let a=all().filter(x=>favorites.includes(x.id));favResults.innerHTML=a.length?a.map(card).join(""):'<div class="panel empty">Non hai ancora salvato immobili.</div>'}
+window.toggleFav=id=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("casafvg_favs",JSON.stringify(favorites));render()};
+document.getElementById("apply").onclick=render;document.getElementById("reset").onclick=()=>{document.querySelectorAll("#search input").forEach(x=>x.value="");document.querySelectorAll("#search select").forEach(x=>x.selectedIndex=0);render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!==b.dataset.tab);if(b.dataset.tab==="favorites")renderFav()});
+document.getElementById("saveListing").onclick=()=>{let title=aTitle.value.trim(),price=Number(aPrice.value),town=aTown.value.trim(),url=aUrl.value.trim();if(!title||!price||!town||!url){alert("Compila titolo, prezzo, comune e link originale.");return}if(!/^https?:\/\//i.test(url)){alert("Inserisci un link che inizi con https:// o http://");return}
+listings.push({id:"u"+Date.now(),title,price,town,province:aProvince.value,type:aType.value,area:Number(aArea.value)||0,condition:aCondition.value,sale:aSale.value,url,created:Date.now()});localStorage.setItem("casafvg_listings",JSON.stringify(listings));["aTitle","aPrice","aTown","aArea","aUrl"].forEach(id=>document.getElementById(id).value="");alert("Immobile salvato su questo dispositivo.");document.querySelector('[data-tab="search"]').click();render()};
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
